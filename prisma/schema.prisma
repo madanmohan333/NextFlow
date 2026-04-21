@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum WorkflowRunStatus {
+  RUNNING
+  SUCCESS
+  FAILED
+  PARTIAL
+}
+
+enum WorkflowRunScope {
+  FULL
+  PARTIAL
+  SINGLE
+}
+
+model Workflow {
+  id          String        @id @default(cuid())
+  userId      String
+  name        String
+  description String?
+  nodes       Json
+  edges       Json
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  runs        WorkflowRun[]
+
+  @@index([userId, updatedAt])
+}
+
+model WorkflowRun {
+  id          String            @id @default(cuid())
+  workflowId  String
+  userId      String
+  status      WorkflowRunStatus
+  scope       WorkflowRunScope
+  duration    Int
+  createdAt   DateTime          @default(now())
+  nodeResults Json
+  workflow    Workflow          @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([workflowId, createdAt])
+}

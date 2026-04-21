@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import "@xyflow/react/dist/style.css";
+@import "@uppy/core/dist/style.min.css";
+@import "@uppy/dashboard/dist/style.min.css";
+
+:root {
+  color-scheme: dark;
+  background: #050507;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  background: #050507;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  color: #f4f4f5;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.react-flow__renderer {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.16) 1px, transparent 0) 0 0 / 22px 22px,
+    linear-gradient(180deg, #09090c 0%, #050507 100%);
+}
+
+.react-flow__node {
+  font-family: inherit;
+}
+
+.react-flow__handle {
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: #8b5cf6;
+}
+
+.react-flow__handle.connectingto.invalid,
+.react-flow__handle.connectingfrom.invalid {
+  background: #ff4d67;
+}
+
+.react-flow__edge-path {
+  stroke: #8b5cf6;
+  stroke-width: 2.25;
+  stroke-dasharray: 8 7;
+  animation: edgeFlow 0.8s linear infinite;
+}
+
+.react-flow__minimap {
+  background: rgba(10, 10, 14, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.uppy-Dashboard-inner {
+  background: #111117 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.uppy-Dashboard-AddFiles-title,
+.uppy-DashboardTab-name,
+.uppy-DashboardContent-title {
+  color: #f4f4f5 !important;
+}
